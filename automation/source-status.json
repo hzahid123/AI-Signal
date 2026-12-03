@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-02T07:58:21.574Z",
+  "generatedAt": "2026-12-03T12:35:18.935Z",
   "summary": {
     "feedsChecked": 5,
-    "storiesDiscovered": 492,
+    "storiesDiscovered": 366,
     "candidatesDeferred": 2,
     "candidateProcessingErrors": 1,
     "duplicatesRejected": 0,
@@ -12,10 +12,10 @@
     "articlesPublished": 0,
     "heldForReview": 0,
     "errors": [
-      "Research failed for “When Road IDs Do Not Transfer: Road-Set-Adaptive Trajectory Recovery Across Cities”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\"code\":\"too_many_requests\"}}"
+      "Research failed for “A possible path towards intelligence”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\"code\":\"too_many_requests\"}}"
     ],
-    "startedAt": "2026-12-02T07:58:21.574Z",
-    "completedAt": "2026-12-02T07:58:22.537Z",
+    "startedAt": "2026-12-03T12:35:18.935Z",
+    "completedAt": "2026-12-03T12:35:19.830Z",
     "status": "completed_with_errors"
   },
   "sources": [
@@ -23,15 +23,15 @@
       "name": "OpenAI News",
       "feedUrl": "https://openai.com/news/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-02T07:58:22.230Z",
+      "lastSuccessfulFetch": "2026-12-03T12:35:19.533Z",
       "errorInformation": null,
-      "storiesFound": 1434
+      "storiesFound": 1441
     },
     {
       "name": "Google DeepMind Blog",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-02T07:58:22.333Z",
+      "lastSuccessfulFetch": "2026-12-03T12:35:19.450Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -39,25 +39,25 @@
       "name": "Hugging Face Blog",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-02T07:58:22.119Z",
+      "lastSuccessfulFetch": "2026-12-03T12:35:19.606Z",
       "errorInformation": null,
-      "storiesFound": 922
+      "storiesFound": 925
     },
     {
       "name": "arXiv cs.AI",
       "feedUrl": "https://rss.arxiv.org/rss/cs.AI",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-02T07:58:22.318Z",
+      "lastSuccessfulFetch": "2026-12-03T12:35:19.633Z",
       "errorInformation": null,
-      "storiesFound": 581
+      "storiesFound": 408
     },
     {
       "name": "arXiv cs.LG",
       "feedUrl": "https://rss.arxiv.org/rss/cs.LG",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-02T07:58:22.059Z",
+      "lastSuccessfulFetch": "2026-12-03T12:35:19.583Z",
       "errorInformation": null,
-      "storiesFound": 509
+      "storiesFound": 398
     }
   ]
 }

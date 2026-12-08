@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-07T23:48:18.115Z",
+  "generatedAt": "2026-12-08T21:56:20.675Z",
   "summary": {
     "feedsChecked": 5,
-    "storiesDiscovered": 318,
+    "storiesDiscovered": 844,
     "candidatesDeferred": 2,
     "candidateProcessingErrors": 1,
     "duplicatesRejected": 0,
@@ -12,10 +12,10 @@
     "articlesPublished": 0,
     "heldForReview": 0,
     "errors": [
-      "Research failed for “Why Personalized LLM Agents Fail at Implicit Preference Updates”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\"code\":\"too_many_requests\"}}"
+      "Research failed for “Scaling a coordinated response to critical vulnerabilities”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\"code\":\"too_many_requests\"}}"
     ],
-    "startedAt": "2026-12-07T23:48:18.115Z",
-    "completedAt": "2026-12-07T23:48:18.906Z",
+    "startedAt": "2026-12-08T21:56:20.675Z",
+    "completedAt": "2026-12-08T21:56:21.844Z",
     "status": "completed_with_errors"
   },
   "sources": [
@@ -23,15 +23,15 @@
       "name": "OpenAI News",
       "feedUrl": "https://openai.com/news/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-07T23:48:18.705Z",
+      "lastSuccessfulFetch": "2026-12-08T21:56:21.247Z",
       "errorInformation": null,
-      "storiesFound": 1447
+      "storiesFound": 1450
     },
     {
       "name": "Google DeepMind Blog",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-07T23:48:18.591Z",
+      "lastSuccessfulFetch": "2026-12-08T21:56:21.620Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -39,25 +39,25 @@
       "name": "Hugging Face Blog",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-07T23:48:18.489Z",
+      "lastSuccessfulFetch": "2026-12-08T21:56:21.313Z",
       "errorInformation": null,
-      "storiesFound": 929
+      "storiesFound": 930
     },
     {
       "name": "arXiv cs.AI",
       "feedUrl": "https://rss.arxiv.org/rss/cs.AI",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-07T23:48:18.753Z",
+      "lastSuccessfulFetch": "2026-12-08T21:56:21.607Z",
       "errorInformation": null,
-      "storiesFound": 339
+      "storiesFound": 901
     },
     {
       "name": "arXiv cs.LG",
       "feedUrl": "https://rss.arxiv.org/rss/cs.LG",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-07T23:48:18.577Z",
+      "lastSuccessfulFetch": "2026-12-08T21:56:21.479Z",
       "errorInformation": null,
-      "storiesFound": 371
+      "storiesFound": 927
     }
   ]
 }

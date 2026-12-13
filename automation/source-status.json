@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-12T03:21:07.594Z",
+  "generatedAt": "2026-12-13T01:59:31.340Z",
   "summary": {
     "feedsChecked": 5,
-    "storiesDiscovered": 358,
+    "storiesDiscovered": 235,
     "candidatesDeferred": 2,
     "candidateProcessingErrors": 1,
     "duplicatesRejected": 0,
@@ -14,8 +14,8 @@
     "errors": [
       "Research failed for “Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\"code\":\"too_many_requests\"}}"
     ],
-    "startedAt": "2026-12-12T03:21:07.594Z",
-    "completedAt": "2026-12-12T03:21:08.515Z",
+    "startedAt": "2026-12-13T01:59:31.340Z",
+    "completedAt": "2026-12-13T01:59:32.250Z",
     "status": "completed_with_errors"
   },
   "sources": [
@@ -23,7 +23,7 @@
       "name": "OpenAI News",
       "feedUrl": "https://openai.com/news/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-12T03:21:08.110Z",
+      "lastSuccessfulFetch": "2026-12-13T01:59:31.856Z",
       "errorInformation": null,
       "storiesFound": 1459
     },
@@ -31,7 +31,7 @@
       "name": "Google DeepMind Blog",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-12T03:21:08.190Z",
+      "lastSuccessfulFetch": "2026-12-13T01:59:31.917Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -39,7 +39,7 @@
       "name": "Hugging Face Blog",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-12T03:21:08.159Z",
+      "lastSuccessfulFetch": "2026-12-13T01:59:31.906Z",
       "errorInformation": null,
       "storiesFound": 937
     },
@@ -47,7 +47,7 @@
       "name": "arXiv cs.AI",
       "feedUrl": "https://rss.arxiv.org/rss/cs.AI",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-12T03:21:08.314Z",
+      "lastSuccessfulFetch": "2026-12-13T01:59:32.094Z",
       "errorInformation": null,
       "storiesFound": 403
     },
@@ -55,9 +55,9 @@
       "name": "arXiv cs.LG",
       "feedUrl": "https://rss.arxiv.org/rss/cs.LG",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-12T03:21:08.249Z",
+      "lastSuccessfulFetch": "2026-12-13T01:59:31.935Z",
       "errorInformation": null,
-      "storiesFound": 363
+      "storiesFound": 0
     }
   ]
 }

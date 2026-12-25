@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-24T17:14:52.976Z",
+  "generatedAt": "2026-12-25T17:14:11.690Z",
   "summary": {
     "feedsChecked": 5,
-    "storiesDiscovered": 396,
+    "storiesDiscovered": 350,
     "candidatesDeferred": 2,
     "candidateProcessingErrors": 1,
     "duplicatesRejected": 0,
@@ -12,10 +12,10 @@
     "articlesPublished": 0,
     "heldForReview": 0,
     "errors": [
-      "Research failed for “(Why) Are AI Models Dishonest?”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\"code\":\"too_many_requests\"}}"
+      "Research failed for “What Language Model Agents Can Infer from the Weights of DNA and Protein Models”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\"code\":\"too_many_requests\"}}"
     ],
-    "startedAt": "2026-12-24T17:14:52.976Z",
-    "completedAt": "2026-12-24T17:14:53.930Z",
+    "startedAt": "2026-12-25T17:14:11.690Z",
+    "completedAt": "2026-12-25T17:14:12.645Z",
     "status": "completed_with_errors"
   },
   "sources": [
@@ -23,7 +23,7 @@
       "name": "OpenAI News",
       "feedUrl": "https://openai.com/news/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-24T17:14:53.511Z",
+      "lastSuccessfulFetch": "2026-12-25T17:14:12.255Z",
       "errorInformation": null,
       "storiesFound": 1492
     },
@@ -31,7 +31,7 @@
       "name": "Google DeepMind Blog",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-24T17:14:53.531Z",
+      "lastSuccessfulFetch": "2026-12-25T17:14:12.322Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -39,7 +39,7 @@
       "name": "Hugging Face Blog",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-24T17:14:53.517Z",
+      "lastSuccessfulFetch": "2026-12-25T17:14:12.263Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -47,17 +47,17 @@
       "name": "arXiv cs.AI",
       "feedUrl": "https://rss.arxiv.org/rss/cs.AI",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-24T17:14:53.678Z",
+      "lastSuccessfulFetch": "2026-12-25T17:14:12.448Z",
       "errorInformation": null,
-      "storiesFound": 453
+      "storiesFound": 401
     },
     {
       "name": "arXiv cs.LG",
       "feedUrl": "https://rss.arxiv.org/rss/cs.LG",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-24T17:14:53.715Z",
+      "lastSuccessfulFetch": "2026-12-25T17:14:12.397Z",
       "errorInformation": null,
-      "storiesFound": 429
+      "storiesFound": 365
     }
   ]
 }

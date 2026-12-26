@@ -1,7 +1,7 @@
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import { z } from 'zod';
 import { ARTICLE_CATEGORIES, ArticleFrontmatterSchema } from '../src/lib/article-schema.ts';
-import { freshnessLabel } from '../src/lib/article-rules.ts';
+import { freshnessLabel, manualArticleFrontmatter, slugifyTitle } from '../src/lib/article-rules.ts';
 import { AutomationSettingsSchema, DEFAULT_AUTOMATION_SETTINGS } from '../automation/settings.ts';
 // @ts-ignore Generated immediately before Wrangler bundles the Worker.
 import { ADMIN_HTML } from './admin-page.ts';
@@ -319,6 +319,31 @@ async function handleApi(request: Request, env: Env, identity: AccessIdentity): 
       && (!importance || article.importanceLevel === importance) && (!search || `${article.title} ${article.introduction}`.toLowerCase().includes(search)))
       .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
     return json(request, env, filtered.map(({ content: _content, ...article }) => ({ ...article, freshness: freshnessLabel(article.eventAt) })));
+  }
+  if (pathname === '/admin/articles' && request.method === 'POST') {
+    const payload = await readBody(request);
+    if (typeof payload.content !== 'string' || payload.content.trim().split(/\s+/).length < 40 || payload.content.length > 100_000) return json(request, env, { error: 'Article body must contain at least 40 words and be under 100 KB.' }, 422);
+    const baseSlug = slugifyTitle(typeof payload.title === 'string' ? payload.title : '');
+    let slug = baseSlug;
+    for (let attempt = 2; await readGitFile(`src/content/articles/${slug}.md`, env); attempt += 1) {
+      slug = `${baseSlug}-${attempt}`;
+      if (attempt > 50) return json(request, env, { error: 'Could not find a free URL slug for this title.' }, 409);
+    }
+    const frontmatter = manualArticleFrontmatter({
+      title: payload.title,
+      introduction: payload.introduction,
+      category: payload.category,
+      tags: Array.isArray(payload.tags) ? payload.tags : [],
+      status: payload.status === 'PUBLISHED' ? 'PUBLISHED' : 'PENDING',
+      sourceName: typeof payload.sourceName === 'string' ? payload.sourceName : undefined,
+      sourceUrl: typeof payload.sourceUrl === 'string' ? payload.sourceUrl : undefined,
+      sourceReliability: payload.sourceReliability,
+      author: typeof payload.author === 'string' ? payload.author : undefined,
+    }, slug, new Date(), env.SITE_ORIGIN);
+    const checked = ArticleFrontmatterSchema.safeParse(frontmatter);
+    if (!checked.success) return json(request, env, { error: 'Article details failed validation. Check the title, introduction, category and source URL.', details: checked.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`) }, 422);
+    await writeGitFile(`src/content/articles/${slug}.md`, `---\n${stringifyYaml(checked.data).trim()}\n---\n\n${payload.content.trim()}\n`, `admin: create article ${slug}`, env);
+    return json(request, env, { message: checked.data.status === 'PUBLISHED' ? 'Article published.' : 'Draft saved.', slug, status: checked.data.status }, 201);
   }
   const articleMatch = pathname.match(/^\/admin\/articles\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
   if (articleMatch) {

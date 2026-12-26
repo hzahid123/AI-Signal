@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ArticleFrontmatterSchema, ArticleRecordSchema, importanceLevelForScore, scoreImportance } from '../src/lib/article-schema.ts';
-import { archiveBucket, findDuplicate, freshnessLabel, normalizeTitle, normalizeSourceUrl, sortBreaking, sortLatest, sortMostImportant } from '../src/lib/article-rules.ts';
+import { archiveBucket, findDuplicate, freshnessLabel, manualArticleFrontmatter, normalizeTitle, normalizeSourceUrl, slugifyTitle, sortBreaking, sortLatest, sortMostImportant } from '../src/lib/article-rules.ts';
 
 const now = new Date('2026-01-10T12:00:00.000Z');
 const hoursAgo = (hours) => new Date(now.getTime() - hours * 3_600_000);
@@ -112,4 +112,34 @@ test('duplicate detection catches matching source URLs and highly similar story 
   assert.equal(findDuplicate(unrelated, [original]), null);
   const annual = article({ title: original.title, eventAt: new Date('2024-01-10T10:00:00.000Z'), sources: [{ ...source, url: 'https://example.org/annual-report' }] });
   assert.equal(findDuplicate(annual, [original]), null);
+});
+
+test('slugifyTitle makes a clean URL slug from a manual title', () => {
+  assert.equal(slugifyTitle('Best AI Tools for Small Businesses in Pakistan!'), 'best-ai-tools-for-small-businesses-in-pakistan');
+  assert.equal(slugifyTitle('GPT-6 & Agents: What Changed?'), 'gpt-6-and-agents-what-changed');
+  assert.equal(slugifyTitle('!!!'), 'article');
+});
+
+test('manual article frontmatter passes schema validation with automatic fields', () => {
+  const draft = manualArticleFrontmatter({
+    title: 'Best AI tools for small businesses in Pakistan',
+    introduction: 'A practical, manually written guide to AI tools that small businesses in Pakistan can actually use every day.',
+    category: 'AI Tools',
+    tags: ['ai tools', 'pakistan'],
+  }, 'best-ai-tools-for-small-businesses-in-pakistan', now, 'https://aipulse.news');
+  assert.equal(draft.status, 'PENDING');
+  assert.equal(ArticleFrontmatterSchema.safeParse(draft).success, true);
+
+  const published = manualArticleFrontmatter({
+    title: 'OpenAI announces a new model for developers',
+    introduction: 'OpenAI has announced a new model aimed at developers, with the key details and source linked in this article.',
+    category: 'AI Models & Research',
+    status: 'PUBLISHED',
+    sourceName: 'OpenAI',
+    sourceUrl: 'https://example.org/announcement',
+    sourceReliability: 'primary',
+  }, 'openai-announces-a-new-model-for-developers', now, 'https://aipulse.news');
+  assert.equal(published.status, 'PUBLISHED');
+  assert.equal(published.importanceFactors.sourceReliability, 5);
+  assert.equal(ArticleFrontmatterSchema.safeParse(published).success, true);
 });

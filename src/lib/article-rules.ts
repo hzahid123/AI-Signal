@@ -1,4 +1,4 @@
-import type { ArticleRecord } from './article-schema';
+import type { ArticleCategory, ArticleRecord, ArticleStatus } from './article-schema';
 
 export type FreshnessLabel = 'BREAKING' | 'LATEST' | 'RECENT' | 'OLDER';
 export type ArchiveBucket = 'LATEST' | 'ARCHIVE' | 'HISTORICAL';
@@ -97,4 +97,63 @@ export function findDuplicate<T extends Pick<ArticleRecord, 'title' | 'category'
     }
   }
   return null;
+}
+
+export function slugifyTitle(title: string): string {
+  const slug = normalizeTitle(title).replace(/\s+/g, '-').slice(0, 110).replace(/-+$/, '');
+  return slug || 'article';
+}
+
+export interface ManualArticleInput {
+  title: string;
+  introduction: string;
+  category: ArticleCategory;
+  tags?: string[];
+  status?: Extract<ArticleStatus, 'PENDING' | 'PUBLISHED'>;
+  sourceName?: string;
+  sourceUrl?: string;
+  sourceReliability?: 'primary' | 'peer-reviewed' | 'reputable-secondary' | 'other';
+  author?: string;
+}
+
+/**
+ * Frontmatter for an article the owner writes manually in the admin
+ * dashboard. Technical fields (slug, dates, importance scoring) are
+ * filled in automatically so manual writing stays as simple as a
+ * normal blog editor; the result still passes ArticleFrontmatterSchema.
+ */
+export function manualArticleFrontmatter(input: ManualArticleInput, slug: string, now: Date, siteOrigin: string) {
+  const hasSource = Boolean(input.sourceName?.trim() && input.sourceUrl?.trim());
+  const sources = hasSource
+    ? [{ name: input.sourceName!.trim(), url: input.sourceUrl!.trim(), reliability: input.sourceReliability ?? 'other' }]
+    : [{ name: 'AI Pulse', url: siteOrigin, reliability: 'other' as const }];
+  const reliabilityScores = { primary: 5, 'peer-reviewed': 5, 'reputable-secondary': 3, other: 1 } as const;
+  const importanceFactors = {
+    affectedPeople: 3,
+    aiDevelopers: 3,
+    businesses: 3,
+    technicalSignificance: 3,
+    novelty: 3,
+    industryRelevance: 3,
+    sourceReliability: reliabilityScores[sources[0]!.reliability],
+  };
+  const factorValues = Object.values(importanceFactors);
+  const importanceScore = Math.max(1, Math.min(5, Math.round(factorValues.reduce((sum, value) => sum + value, 0) / factorValues.length)));
+  return {
+    slug,
+    title: input.title.trim(),
+    introduction: input.introduction.trim(),
+    category: input.category,
+    tags: (input.tags ?? []).map((tag) => tag.trim()).filter(Boolean).slice(0, 12),
+    eventAt: now,
+    publishedAt: now,
+    importanceLevel: importanceScore === 5 ? 'CRITICAL' : importanceScore === 4 ? 'HIGH' : importanceScore === 3 ? 'MEDIUM' : 'LOW',
+    importanceScore,
+    importanceFactors,
+    importanceReason: 'Manually written article by the site owner.',
+    sources,
+    status: input.status ?? 'PENDING',
+    isFeatured: false,
+    ...(input.author?.trim() ? { author: input.author.trim() } : {}),
+  };
 }

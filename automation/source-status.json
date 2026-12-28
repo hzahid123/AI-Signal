@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:57:28.074Z",
+  "generatedAt": "2026-12-28T20:48:50.712Z",
   "summary": {
     "feedsChecked": 5,
     "storiesDiscovered": 0,
@@ -12,8 +12,8 @@
     "articlesPublished": 0,
     "heldForReview": 0,
     "errors": [],
-    "startedAt": "2026-12-27T16:57:28.074Z",
-    "completedAt": "2026-12-27T16:57:28.506Z",
+    "startedAt": "2026-12-28T20:48:50.712Z",
+    "completedAt": "2026-12-28T20:48:51.081Z",
     "status": "success"
   },
   "sources": [
@@ -21,7 +21,7 @@
       "name": "OpenAI News",
       "feedUrl": "https://openai.com/news/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-27T16:57:28.469Z",
+      "lastSuccessfulFetch": "2026-12-28T20:48:51.035Z",
       "errorInformation": null,
       "storiesFound": 1492
     },
@@ -29,7 +29,7 @@
       "name": "Google DeepMind Blog",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-27T16:57:28.490Z",
+      "lastSuccessfulFetch": "2026-12-28T20:48:51.077Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -37,7 +37,7 @@
       "name": "Hugging Face Blog",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-27T16:57:28.502Z",
+      "lastSuccessfulFetch": "2026-12-28T20:48:50.953Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -45,7 +45,7 @@
       "name": "arXiv cs.AI",
       "feedUrl": "https://rss.arxiv.org/rss/cs.AI",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-27T16:57:28.480Z",
+      "lastSuccessfulFetch": "2026-12-28T20:48:51.052Z",
       "errorInformation": null,
       "storiesFound": 0
     },
@@ -53,7 +53,7 @@
       "name": "arXiv cs.LG",
       "feedUrl": "https://rss.arxiv.org/rss/cs.LG",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-27T16:57:28.482Z",
+      "lastSuccessfulFetch": "2026-12-28T20:48:51.054Z",
       "errorInformation": null,
       "storiesFound": 0
     }

@@ -1,27 +1,29 @@
 {
-  "generatedAt": "2026-12-28T20:48:50.712Z",
+  "generatedAt": "2026-12-29T17:57:04.843Z",
   "summary": {
     "feedsChecked": 5,
-    "storiesDiscovered": 0,
-    "candidatesDeferred": 0,
-    "candidateProcessingErrors": 0,
+    "storiesDiscovered": 790,
+    "candidatesDeferred": 2,
+    "candidateProcessingErrors": 1,
     "duplicatesRejected": 0,
     "articlesGenerated": 0,
     "articlesApproved": 0,
     "articlesRejected": 0,
     "articlesPublished": 0,
     "heldForReview": 0,
-    "errors": [],
-    "startedAt": "2026-12-28T20:48:50.712Z",
-    "completedAt": "2026-12-28T20:48:51.081Z",
-    "status": "success"
+    "errors": [
+      "Research failed for “AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health”: Gemini quota exhausted: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\"code\":\"too_many_requests\"}}"
+    ],
+    "startedAt": "2026-12-29T17:57:04.843Z",
+    "completedAt": "2026-12-29T17:57:05.676Z",
+    "status": "completed_with_errors"
   },
   "sources": [
     {
       "name": "OpenAI News",
       "feedUrl": "https://openai.com/news/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-28T20:48:51.035Z",
+      "lastSuccessfulFetch": "2026-12-29T17:57:05.229Z",
       "errorInformation": null,
       "storiesFound": 1492
     },
@@ -29,7 +31,7 @@
       "name": "Google DeepMind Blog",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-28T20:48:51.077Z",
+      "lastSuccessfulFetch": "2026-12-29T17:57:05.513Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -37,7 +39,7 @@
       "name": "Hugging Face Blog",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-28T20:48:50.953Z",
+      "lastSuccessfulFetch": "2026-12-29T17:57:05.237Z",
       "errorInformation": null,
       "storiesFound": 100
     },
@@ -45,17 +47,17 @@
       "name": "arXiv cs.AI",
       "feedUrl": "https://rss.arxiv.org/rss/cs.AI",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-28T20:48:51.052Z",
+      "lastSuccessfulFetch": "2026-12-29T17:57:05.497Z",
       "errorInformation": null,
-      "storiesFound": 0
+      "storiesFound": 904
     },
     {
       "name": "arXiv cs.LG",
       "feedUrl": "https://rss.arxiv.org/rss/cs.LG",
       "enabled": true,
-      "lastSuccessfulFetch": "2026-12-28T20:48:51.054Z",
+      "lastSuccessfulFetch": "2026-12-29T17:57:05.404Z",
       "errorInformation": null,
-      "storiesFound": 0
+      "storiesFound": 941
     }
   ]
 }
